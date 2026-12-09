@@ -1,3 +1,21 @@
+# Auditoria da edição de resultados de 09/12/2026
+
+## Conteúdo e procedência
+
+Esta edição mantém os agregados e os códigos da entrega de 26/11 como histórico e acrescenta os resultados conferidos de completude, consistência, rastreabilidade, sazonal de 52 semanas, WAPE e intervalos. Os dois alvos preditivos são apresentados separadamente.
+
+O painel usa as mesmas saídas numéricas utilizadas no relatório acadêmico. Nenhum cálculo foi alterado na preparação editorial. O catálogo original de 1.040 testes permanece distinto do catálogo adicional. As 39 entradas documentais e as limitações estatísticas não foram encerradas por suposição.
+
+## Controles locais
+
+A auditoria verifica a lista fechada de arquivos, os hashes, o HTML gerado, as projeções dos dados, os metadados PNG e o notebook sem saídas. Os binários de imagem codificados em base64 são separados da inspeção de texto para evitar falsos positivos; os arquivos PNG correspondentes são auditados individualmente. A navegação é conferida em desktop e móvel, incluindo as sete seções e a troca dos gráficos de previsão.
+
+Os arquivos distribuídos contêm somente agregados e artefatos de reprodução. O acervo documental individual e a base transacional bruta permanecem fora do repositório. O manifesto registra os bytes desta edição, sem incluir o próprio manifesto. O registro de verificação dos endereços públicos é mantido separadamente da auditoria local.
+
+## Registro histórico de 26/11
+
+O texto seguinte documenta os controles e o procedimento previstos na edição anterior; não substitui a conferência dos arquivos atuais.
+
 # Auditoria de preparação para publicação
 
 ## Escopo

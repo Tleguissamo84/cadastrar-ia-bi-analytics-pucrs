@@ -1,0 +1,616 @@
+{
+  "data": "09/12/2026",
+  "completude": [
+    {
+      "etapa": "A",
+      "bloco": "identificacao",
+      "numerador": 3.3333333333333335,
+      "denominador": 10,
+      "percentual": 33.333333333333336,
+      "superior": 40.0,
+      "pendencias": 2
+    },
+    {
+      "etapa": "A",
+      "bloco": "origem",
+      "numerador": 0.0,
+      "denominador": 10,
+      "percentual": 0.0,
+      "superior": 0.0,
+      "pendencias": 0
+    },
+    {
+      "etapa": "A",
+      "bloco": "composicao",
+      "numerador": 0.0,
+      "denominador": 10,
+      "percentual": 0.0,
+      "superior": 0.0,
+      "pendencias": 0
+    },
+    {
+      "etapa": "A",
+      "bloco": "conservacao",
+      "numerador": 0.0,
+      "denominador": 10,
+      "percentual": 0.0,
+      "superior": 0.0,
+      "pendencias": 1
+    },
+    {
+      "etapa": "A",
+      "bloco": "global",
+      "numerador": 0.3333333333333333,
+      "denominador": 4,
+      "percentual": 8.333333333333334,
+      "superior": 10.0,
+      "pendencias": 3
+    },
+    {
+      "etapa": "B",
+      "bloco": "identificacao",
+      "numerador": 9.333333333333334,
+      "denominador": 10,
+      "percentual": 93.33333333333333,
+      "superior": 96.66666666666667,
+      "pendencias": 1
+    },
+    {
+      "etapa": "B",
+      "bloco": "origem",
+      "numerador": 10.0,
+      "denominador": 10,
+      "percentual": 100.0,
+      "superior": 100.0,
+      "pendencias": 0
+    },
+    {
+      "etapa": "B",
+      "bloco": "composicao",
+      "numerador": 9.0,
+      "denominador": 10,
+      "percentual": 90.0,
+      "superior": 90.0,
+      "pendencias": 0
+    },
+    {
+      "etapa": "B",
+      "bloco": "conservacao",
+      "numerador": 7.3,
+      "denominador": 10,
+      "percentual": 73.0,
+      "superior": 80.0,
+      "pendencias": 7
+    },
+    {
+      "etapa": "B",
+      "bloco": "global",
+      "numerador": 3.5633333333333335,
+      "denominador": 4,
+      "percentual": 89.08333333333333,
+      "superior": 91.66666666666667,
+      "pendencias": 8
+    }
+  ],
+  "consistencia": [
+    {
+      "etapa": "A",
+      "bloco": "identificacao",
+      "P": 10,
+      "E": 10,
+      "T_sim": 90,
+      "U_aplicabilidade": 0,
+      "K_percentual": 100.0,
+      "cobertura_cenario_mascara_atual": 11.11111111111111,
+      "cobertura_limite_inferior": 11.11111111111111,
+      "cobertura_limite_superior": 11.11111111111111,
+      "natureza": "catálogo original; cobertura com U é cenário adicional, não consolidação estrita"
+    },
+    {
+      "etapa": "A",
+      "bloco": "origem",
+      "P": 0,
+      "E": 0,
+      "T_sim": 70,
+      "U_aplicabilidade": 0,
+      "K_percentual": "",
+      "cobertura_cenario_mascara_atual": 0.0,
+      "cobertura_limite_inferior": 0.0,
+      "cobertura_limite_superior": 0.0,
+      "natureza": "catálogo original; cobertura com U é cenário adicional, não consolidação estrita"
+    },
+    {
+      "etapa": "A",
+      "bloco": "composicao",
+      "P": 0,
+      "E": 0,
+      "T_sim": 40,
+      "U_aplicabilidade": 0,
+      "K_percentual": "",
+      "cobertura_cenario_mascara_atual": 0.0,
+      "cobertura_limite_inferior": 0.0,
+      "cobertura_limite_superior": 0.0,
+      "natureza": "catálogo original; cobertura com U é cenário adicional, não consolidação estrita"
+    },
+    {
+      "etapa": "A",
+      "bloco": "conservacao",
+      "P": 0,
+      "E": 0,
+      "T_sim": 228,
+      "U_aplicabilidade": 3,
+      "K_percentual": "",
+      "cobertura_cenario_mascara_atual": 0.0,
+      "cobertura_limite_inferior": 0.0,
+      "cobertura_limite_superior": 1.2987012987012987,
+      "natureza": "catálogo original; cobertura com U é cenário adicional, não consolidação estrita"
+    },
+    {
+      "etapa": "A",
+      "bloco": "forro",
+      "P": 0,
+      "E": 0,
+      "T_sim": 4,
+      "U_aplicabilidade": 36,
+      "K_percentual": "",
+      "cobertura_cenario_mascara_atual": 0.0,
+      "cobertura_limite_inferior": 0.0,
+      "cobertura_limite_superior": 90.0,
+      "natureza": "catálogo original; cobertura com U é cenário adicional, não consolidação estrita"
+    },
+    {
+      "etapa": "B",
+      "bloco": "identificacao",
+      "P": 28,
+      "E": 28,
+      "T_sim": 90,
+      "U_aplicabilidade": 0,
+      "K_percentual": 100.0,
+      "cobertura_cenario_mascara_atual": 31.11111111111111,
+      "cobertura_limite_inferior": 31.11111111111111,
+      "cobertura_limite_superior": 31.11111111111111,
+      "natureza": "catálogo original; cobertura com U é cenário adicional, não consolidação estrita"
+    },
+    {
+      "etapa": "B",
+      "bloco": "origem",
+      "P": 30,
+      "E": 30,
+      "T_sim": 70,
+      "U_aplicabilidade": 0,
+      "K_percentual": 100.0,
+      "cobertura_cenario_mascara_atual": 42.857142857142854,
+      "cobertura_limite_inferior": 42.857142857142854,
+      "cobertura_limite_superior": 42.857142857142854,
+      "natureza": "catálogo original; cobertura com U é cenário adicional, não consolidação estrita"
+    },
+    {
+      "etapa": "B",
+      "bloco": "composicao",
+      "P": 18,
+      "E": 18,
+      "T_sim": 40,
+      "U_aplicabilidade": 0,
+      "K_percentual": 100.0,
+      "cobertura_cenario_mascara_atual": 45.0,
+      "cobertura_limite_inferior": 45.0,
+      "cobertura_limite_superior": 45.0,
+      "natureza": "catálogo original; cobertura com U é cenário adicional, não consolidação estrita"
+    },
+    {
+      "etapa": "B",
+      "bloco": "conservacao",
+      "P": 53,
+      "E": 53,
+      "T_sim": 304,
+      "U_aplicabilidade": 4,
+      "K_percentual": 100.0,
+      "cobertura_cenario_mascara_atual": 17.43421052631579,
+      "cobertura_limite_inferior": 17.207792207792206,
+      "cobertura_limite_superior": 18.506493506493506,
+      "natureza": "catálogo original; cobertura com U é cenário adicional, não consolidação estrita"
+    },
+    {
+      "etapa": "B",
+      "bloco": "forro",
+      "P": 2,
+      "E": 2,
+      "T_sim": 4,
+      "U_aplicabilidade": 36,
+      "K_percentual": 100.0,
+      "cobertura_cenario_mascara_atual": 50.0,
+      "cobertura_limite_inferior": 5.0,
+      "cobertura_limite_superior": 95.0,
+      "natureza": "catálogo original; cobertura com U é cenário adicional, não consolidação estrita"
+    },
+    {
+      "etapa": "A",
+      "bloco": "catalogo_pareado_principal_complementar",
+      "P": 10,
+      "E": 10,
+      "T_sim": 428,
+      "U_aplicabilidade": 3,
+      "K_percentual": 100.0,
+      "cobertura_cenario_mascara_atual": 2.336448598130841,
+      "cobertura_limite_inferior": 2.320185614849188,
+      "cobertura_limite_superior": 3.0162412993039442,
+      "natureza": "microanálise adicional de regras presentes nas duas etapas; não é consistência global"
+    },
+    {
+      "etapa": "B",
+      "bloco": "catalogo_pareado_principal_complementar",
+      "P": 129,
+      "E": 129,
+      "T_sim": 428,
+      "U_aplicabilidade": 3,
+      "K_percentual": 100.0,
+      "cobertura_cenario_mascara_atual": 30.14018691588785,
+      "cobertura_limite_inferior": 29.930394431554525,
+      "cobertura_limite_superior": 30.62645011600928,
+      "natureza": "microanálise adicional de regras presentes nas duas etapas; não é consistência global"
+    }
+  ],
+  "rastreabilidade": [
+    {
+      "etapa": "A",
+      "bloco": "identificacao",
+      "numerador": 10,
+      "denominador": 10,
+      "percentual": 100.0
+    },
+    {
+      "etapa": "A",
+      "bloco": "origem",
+      "numerador": 0,
+      "denominador": 0,
+      "percentual": ""
+    },
+    {
+      "etapa": "A",
+      "bloco": "composicao",
+      "numerador": 0,
+      "denominador": 0,
+      "percentual": ""
+    },
+    {
+      "etapa": "A",
+      "bloco": "conservacao",
+      "numerador": 0,
+      "denominador": 0,
+      "percentual": ""
+    },
+    {
+      "etapa": "B",
+      "bloco": "identificacao",
+      "numerador": 28,
+      "denominador": 29,
+      "percentual": 96.55172413793103
+    },
+    {
+      "etapa": "B",
+      "bloco": "origem",
+      "numerador": 20,
+      "denominador": 20,
+      "percentual": 100.0
+    },
+    {
+      "etapa": "B",
+      "bloco": "composicao",
+      "numerador": 9,
+      "denominador": 9,
+      "percentual": 100.0
+    },
+    {
+      "etapa": "B",
+      "bloco": "conservacao",
+      "numerador": 53,
+      "denominador": 53,
+      "percentual": 100.0
+    }
+  ],
+  "pendencias": {
+    "limite_documental_aceitavel": 19,
+    "aplicabilidade_complementar_pendente": 9,
+    "confirmacao_documental_humana": 8,
+    "pendencia_A_preservada_sem_reavaliacao": 2,
+    "regra_condicional_sem_ocorrencia": 1
+  },
+  "unidades": {
+    "alvo": "unidades_semanais_registradas_no_recorte_original",
+    "teste_inicio": "2011-09-05",
+    "teste_fim": "2011-11-28",
+    "teste_n": 13,
+    "calibracao_inicio": "2011-03-07",
+    "calibracao_fim": "2011-08-29",
+    "calibracao_n": 26,
+    "validacao_adicional_inicio": "2010-12-06",
+    "validacao_adicional_fim": "2011-02-28",
+    "validacao_adicional_n": 8,
+    "alpha": 1.0,
+    "metodo": "Ridge expansivo com lags 1/2 e média 4; padronização só no passado; solução NumPy equivalente às previsões scikit-learn originais",
+    "diferenca_maxima_predicoes_publicadas": {
+      "ultima_observada": 0.0,
+      "media_4": 0.0,
+      "ridge": 5.820766091346741e-11
+    },
+    "metricas": [
+      {
+        "modelo": "ultima_observada",
+        "n": 13,
+        "MAE": 26860.0,
+        "RMSE": 32976.43480519898,
+        "WAPE": 17.88079911061997,
+        "WAPE_numerador": 349180.0,
+        "WAPE_denominador": 1952821.0
+      },
+      {
+        "modelo": "media_4",
+        "n": 13,
+        "MAE": 22718.134615384617,
+        "RMSE": 28523.911768242797,
+        "WAPE": 15.123544349430901,
+        "WAPE_numerador": 295335.75,
+        "WAPE_denominador": 1952821.0
+      },
+      {
+        "modelo": "ridge",
+        "n": 13,
+        "MAE": 27107.94429101452,
+        "RMSE": 32123.80517274538,
+        "WAPE": 18.045856521575136,
+        "WAPE_numerador": 352403.27578318876,
+        "WAPE_denominador": 1952821.0
+      },
+      {
+        "modelo": "sazonal_52",
+        "n": 13,
+        "MAE": 27542.23076923077,
+        "RMSE": 40831.95026051196,
+        "WAPE": 18.334962600258805,
+        "WAPE_numerador": 358049.0,
+        "WAPE_denominador": 1952821.0
+      }
+    ],
+    "intervalos": [
+      {
+        "modelo": "ultima_observada",
+        "nivel": 0.8,
+        "n_calibracao": 26,
+        "ordem_quantile": 22,
+        "raio": 28760.0,
+        "n_teste": 13,
+        "cobertos": 6,
+        "cobertura_empirica": 0.46153846153846156,
+        "largura_media": 57520.0
+      },
+      {
+        "modelo": "ultima_observada",
+        "nivel": 0.95,
+        "n_calibracao": 26,
+        "ordem_quantile": 26,
+        "raio": 39399.0,
+        "n_teste": 13,
+        "cobertos": 9,
+        "cobertura_empirica": 0.6923076923076923,
+        "largura_media": 78798.0
+      },
+      {
+        "modelo": "media_4",
+        "nivel": 0.8,
+        "n_calibracao": 26,
+        "ordem_quantile": 22,
+        "raio": 28391.75,
+        "n_teste": 13,
+        "cobertos": 10,
+        "cobertura_empirica": 0.7692307692307693,
+        "largura_media": 56783.5
+      },
+      {
+        "modelo": "media_4",
+        "nivel": 0.95,
+        "n_calibracao": 26,
+        "ordem_quantile": 26,
+        "raio": 36494.5,
+        "n_teste": 13,
+        "cobertos": 10,
+        "cobertura_empirica": 0.7692307692307693,
+        "largura_media": 72989.0
+      },
+      {
+        "modelo": "ridge",
+        "nivel": 0.8,
+        "n_calibracao": 26,
+        "ordem_quantile": 22,
+        "raio": 22971.083095305352,
+        "n_teste": 13,
+        "cobertos": 7,
+        "cobertura_empirica": 0.5384615384615384,
+        "largura_media": 45942.16619061072
+      },
+      {
+        "modelo": "ridge",
+        "nivel": 0.95,
+        "n_calibracao": 26,
+        "ordem_quantile": 26,
+        "raio": 39442.4038496627,
+        "n_teste": 13,
+        "cobertos": 10,
+        "cobertura_empirica": 0.7692307692307693,
+        "largura_media": 78884.80769932539
+      },
+      {
+        "modelo": "sazonal_52",
+        "nivel": 0.8,
+        "n_calibracao": 26,
+        "ordem_quantile": 22,
+        "raio": 31699.0,
+        "n_teste": 13,
+        "cobertos": 9,
+        "cobertura_empirica": 0.6923076923076923,
+        "largura_media": 63398.0
+      },
+      {
+        "modelo": "sazonal_52",
+        "nivel": 0.95,
+        "n_calibracao": 26,
+        "ordem_quantile": 26,
+        "raio": 84019.0,
+        "n_teste": 13,
+        "cobertos": 12,
+        "cobertura_empirica": 0.9230769230769231,
+        "largura_media": 167363.6923076923
+      }
+    ],
+    "protocolo_adicional": "Original: 39 semanas de validação, 34 avaliáveis. Intervalos: divisão retrospectiva adicional dessas 39 em 13 de seleção e 26 de calibração. O alpha reobtido é o mesmo 1.0 e as 13 previsões originais não mudam. Quantis congelados antes do teste; ajuste expansivo em cada origem somente com semanas anteriores.",
+    "limites": "A divisão é uma decisão adicional retrospectiva, não um protocolo predefinido em 26/11. Oito origens de seleção e 26 resíduos são poucos. Dependência e sazonalidade não permitem garantia nominal; cobertura empírica é informada mesmo quando baixa. Alvo externo não mede demanda real do Cadastrar.IA."
+  },
+  "proxy": {
+    "alvo": "codigos_distintos_semanais_em_movimento",
+    "unidade": "códigos distintos por semana, após filtros de venda e convenção StockCode",
+    "decisao": "proxy externa de amplitude de fichas potencialmente sujeitas a revisão; não é demanda observada do Cadastrar.IA",
+    "alpha": 100,
+    "calibracao_n": 23,
+    "teste_n": 24,
+    "datas": {
+      "treino_fim": "2010-08-09",
+      "validacao_inicio": "2010-08-16",
+      "validacao_fim": "2010-11-29",
+      "calibracao_inicio": "2010-12-06",
+      "calibracao_fim": "2011-06-13",
+      "teste_inicio": "2011-06-20",
+      "teste_fim": "2011-11-28"
+    },
+    "metricas": [
+      {
+        "modelo": "ultima_semana",
+        "n": 24,
+        "MAE": 77.125,
+        "RMSE": 105.80859290876774,
+        "WAPE": 3.7890728951300896,
+        "numerador_WAPE": 1851,
+        "denominador_WAPE": 48851
+      },
+      {
+        "modelo": "media4",
+        "n": 24,
+        "MAE": 112.0625,
+        "RMSE": 126.14801986819558,
+        "WAPE": 5.505516775501014,
+        "numerador_WAPE": 2689.5,
+        "denominador_WAPE": 48851
+      },
+      {
+        "modelo": "ridge",
+        "n": 24,
+        "MAE": 89.58745239459539,
+        "RMSE": 114.08448014667806,
+        "WAPE": 4.401340520092299,
+        "numerador_WAPE": 2150.098857470289,
+        "denominador_WAPE": 48851
+      },
+      {
+        "modelo": "sazonal52",
+        "n": 24,
+        "MAE": 124.375,
+        "RMSE": 163.44379767981408,
+        "WAPE": 6.110417391660355,
+        "numerador_WAPE": 2985,
+        "denominador_WAPE": 48851
+      }
+    ],
+    "intervalos_resultados": [
+      {
+        "modelo": "ultima_semana",
+        "nivel": 0.8,
+        "n_calibracao": 23,
+        "ordem_quantile": 20,
+        "raio": 206,
+        "n_teste": 24,
+        "cobertos": 21,
+        "cobertura_empirica": 0.875,
+        "largura_media": 412
+      },
+      {
+        "modelo": "ultima_semana",
+        "nivel": 0.95,
+        "n_calibracao": 23,
+        "ordem_quantile": 23,
+        "raio": 540,
+        "n_teste": 24,
+        "cobertos": 24,
+        "cobertura_empirica": 1,
+        "largura_media": 1080
+      },
+      {
+        "modelo": "media4",
+        "nivel": 0.8,
+        "n_calibracao": 23,
+        "ordem_quantile": 20,
+        "raio": 219,
+        "n_teste": 24,
+        "cobertos": 21,
+        "cobertura_empirica": 0.875,
+        "largura_media": 438
+      },
+      {
+        "modelo": "media4",
+        "nivel": 0.95,
+        "n_calibracao": 23,
+        "ordem_quantile": 23,
+        "raio": 642.25,
+        "n_teste": 24,
+        "cobertos": 24,
+        "cobertura_empirica": 1,
+        "largura_media": 1284.5
+      },
+      {
+        "modelo": "ridge",
+        "nivel": 0.8,
+        "n_calibracao": 23,
+        "ordem_quantile": 20,
+        "raio": 327.23191390034776,
+        "n_teste": 24,
+        "cobertos": 24,
+        "cobertura_empirica": 1,
+        "largura_media": 654.4638278006955
+      },
+      {
+        "modelo": "ridge",
+        "nivel": 0.95,
+        "n_calibracao": 23,
+        "ordem_quantile": 23,
+        "raio": 543.7106683207821,
+        "n_teste": 24,
+        "cobertos": 24,
+        "cobertura_empirica": 1,
+        "largura_media": 1087.4213366415643
+      },
+      {
+        "modelo": "sazonal52",
+        "nivel": 0.8,
+        "n_calibracao": 23,
+        "ordem_quantile": 20,
+        "raio": 242,
+        "n_teste": 24,
+        "cobertos": 19,
+        "cobertura_empirica": 0.7916666666666666,
+        "largura_media": 484
+      },
+      {
+        "modelo": "sazonal52",
+        "nivel": 0.95,
+        "n_calibracao": 23,
+        "ordem_quantile": 23,
+        "raio": 382,
+        "n_teste": 24,
+        "cobertos": 24,
+        "cobertura_empirica": 1,
+        "largura_media": 764
+      }
+    ],
+    "limites": "Somente dois anos, 23 resíduos comuns e 24 semanas de teste. Dependência temporal e mudança de distribuição impedem garantia nominal de cobertura. 95% usa máximo dos resíduos; teste não selecionou alfa ou banda. Não há histórico real do Cadastrar.IA.",
+    "intervalos": "quantil de ordem ceil((n+1)*nível) de resíduos absolutos fora da amostra em calibração anterior ao teste, por modelo; truncamento inferior em zero",
+    "avaliacao": "origem móvel de um passo semanal; lags de semanas anteriores do teste ficam disponíveis após sua observação. Ridge e quantis não são reajustados no teste.",
+    "calendario": "Segunda a domingo; sazonal = mesma segunda-feira 364 dias antes. Semana ISO 53 não é associada por número isolado. Bordas parciais removidas; semanas internas sem registro continuam NaN."
+  }
+}

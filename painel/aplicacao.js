@@ -278,16 +278,57 @@
         `<p class="note">${escape(p.atribuicao)} Licença ${escape(p.licenca)}. <a href="${escape(p.fonte)}" target="_blank" rel="noopener">Fonte oficial</a></p>`);
   }
 
-  const rotas = { "visao-geral": visaoGeral, indicadores, pendencias, metodo, cores, previsao };
+
+  const refacaoDados = JSON.parse(document.getElementById("dados-refacao").textContent);
+  function refacao() {
+    const r = refacaoDados;
+    const c = ["identificacao", "origem", "composicao", "conservacao", "global"].map(b => {
+      const x = r.completude.find(v => v.etapa === "A" && v.bloco === b);
+      const y = r.completude.find(v => v.etapa === "B" && v.bloco === b);
+      return trow(label(b), pct(x.percentual), pct(y.percentual), `${pct(x.superior)} / ${pct(y.superior)}`);
+    }).join("");
+    const k = r.consistencia.filter(x => x.bloco !== "forro" && !x.bloco.startsWith("catalogo_")).map(x =>
+      trow(`${label(x.bloco)} ${x.etapa}`, `${x.P}/${x.E}`, x.E ? pct(x.K_percentual) : "Não definido", `${x.E}/${x.T_sim} (${pct(x.cobertura_cenario_mascara_atual)})`, quantidade(x.U_aplicabilidade))).join("");
+    const tr = ["identificacao", "origem", "composicao", "conservacao"].map(b => {
+      const values = ["A", "B"].map(e => r.rastreabilidade.find(x => x.etapa === e && x.bloco === b));
+      return trow(label(b), ...values.map(x => x.denominador ? `${x.numerador}/${x.denominador} (${pct(x.percentual)})` : "0/0: não definido"));
+    }).join("");
+    const nomes = {ultima_observada:"Última semana", media_4:"Média de quatro", ridge:"Ridge", sazonal_52:"Sazonal 52"};
+    const m = r.unidades.metricas.map(x => trow(nomes[x.modelo], quantidade(x.MAE), quantidade(x.RMSE), pct(x.WAPE), quantidade(x.n))).join("");
+    const it = r.unidades.intervalos.map(x => trow(nomes[x.modelo], pct(x.nivel * 100), `${x.cobertos}/${x.n_teste}`, pct(x.cobertura_empirica * 100), quantidade(x.largura_media))).join("");
+    const p = r.proxy.metricas.map(x => trow(x.modelo, quantidade(x.MAE), quantidade(x.RMSE), pct(x.WAPE))).join("");
+    return titulo("Qualidade documental e previsão", "Cenários documentais, catálogo original e dois experimentos externos separados. Resultados de 09/12/2026.") +
+      painel("Completude documental", "Cenário conservador adicional. O protocolo estrito e os estados da matriz permanecem preservados.",
+        tabela(["Bloco", "A conservador", "B conservador", "Limite superior A / B"], c, "Completude conservadora A/B") +
+        `<p class="note">Quatro blocos com peso 25%; cinco famílias iguais em conservação. Forro complementar. Pendência não ganha ponto no escore, sem virar valor bruto zero. Limites superiores são hipóteses, não confirmação nem intervalo de confiança.</p><img src="${r.figuras.completude}" alt="Completude conservadora e limites hipotéticos por bloco" style="width:100%;height:auto">`) +
+      painel("Consistência e cobertura do catálogo original", "Reprodução de 442 recortes e 1.040 testes. A aprovação entre avaliáveis não mede a cobertura.",
+        tabela(["Bloco / etapa", "P / E", "Aprovação", "E / T com máscara atual", "Aplicabilidade pendente"], k, "Catálogo original: aprovação e cobertura") +
+        `<p class="callout">100% entre os testes avaliáveis não significa consistência global de 100%. Para conservação, a cobertura com máscara atual é um cenário: o denominador estrito permanece pendente. O catálogo adicional de 08/12 não foi somado a este catálogo.</p>`) +
+      painel("Rastreabilidade", "Valores com cadeia verificável divididos por valores apresentados. Hash não comprova a interpretação semântica.", tabela(["Bloco", "A", "B"], tr, "Rastreabilidade reconciliada")) +
+      painel("As 39 entradas preservadas", "19 limitações documentais; nove forros; oito confirmações específicas em B; duas pendências em A; uma condição metodológica sem ocorrência.", `<p class="note">Nenhuma leitura ambígua foi convertida em confirmação. Declarações humanas e valores derivados permanecem diferenciados.</p>`) +
+      painel("Experimento original: unidades e 13 semanas", "Mesmo alvo e mesmo teste de 05/09 a 28/11/2011, com última semana terminando em 04/12. As três previsões publicadas foram preservadas; o sazonal usa exatamente 364 dias antes.",
+        tabela(["Método", "MAE: unidades", "RMSE: unidades", "WAPE", "Semanas"], m, "Teste original: quatro métodos") +
+        `<p class="note">WAPE = 100 × soma dos erros absolutos / soma dos observados em módulo. Denominador: 1.952.821 unidades. A métrica seria indefinida se o denominador fosse zero.</p>` +
+        `<label for="modelo-refacao">Gráfico e intervalos: </label><select id="modelo-refacao">${Object.entries(nomes).map(([key,name]) => `<option value="${key}" ${key === "media_4" ? "selected" : ""}>${name}</option>`).join("")}</select><img id="grafico-refacao" src="${r.figuras.unidades_13_media_4}" alt="Observado, previsto e intervalos no teste de 13 semanas" style="width:100%;height:auto">` +
+        tabela(["Método", "Nível", "Cobertos", "Cobertura observada", "Largura: unidades"], it, "Cobertura empírica e largura dos intervalos") +
+        `<p class="callout">Separação adicional retrospectiva: 13 semanas iniciais de seleção, com oito avaliáveis, e 26 de calibração antes do teste. Alpha reobtido: 1. Intervalos por quantis de resíduos, sem reajuste pelo teste. A média de quatro cobriu 10/13 semanas em ambos os níveis. Não se atingiu cobertura nominal de forma geral; dois anos e dependência temporal limitam a interpretação.</p>`) +
+      painel("Experimento complementar: códigos e 24 semanas", "Proxy externa da amplitude de fichas potencialmente sujeitas a manutenção. Não mede cadastros, revisões efetivas, horas ou demanda real do Cadastrar.IA.",
+        tabela(["Método", "MAE: códigos", "RMSE: códigos", "WAPE"], p, "Experimento de códigos distintos") +
+        `<p class="note">Teste de 20/06 a 28/11/2011. Mudam alvo, unidade, filtros e janela: os erros não são diretamente comparáveis aos de unidades. Primeira ocorrência na extração não equivale a cadastro novo. A avaliação de demanda própria exige eventos reais de cadastro e revisão.</p>`) +
+      painel("Disponibilidade e versões", "O painel apresenta os resultados atualizados e funciona também offline. As análises da entrega anterior são mantidas como histórico.", `<p class="note">As demais seções da navegação estão identificadas como histórico da entrega de 26/11. O relatório e a apresentação usam os resultados desta seção.</p>`);
+  }
+
+  const rotas = { refacao, "visao-geral": visaoGeral, indicadores, pendencias, metodo, cores, previsao };
   let ativa;
   function navegar(mudarFoco = false, destino = window.location.hash.slice(1)) {
-    const rota = Object.hasOwn(rotas, destino) ? destino : "visao-geral";
+    const rota = Object.hasOwn(rotas, destino) ? destino : "refacao";
     if (ativa === rota) return;
     ativa = rota;
     main.innerHTML = rotas[rota]();
+    if (rota === "refacao") document.querySelector("#modelo-refacao").addEventListener("change", e => { document.querySelector("#grafico-refacao").src = refacaoDados.figuras["unidades_13_" + e.target.value]; });
     const complementar = rota === "previsao";
     document.querySelector("#top-contexto").textContent = complementar ? "Previsão de varejo" : "Qualidade documental";
-    document.querySelector("#top-status").textContent = complementar ? "Estudo complementar" : "Resultados provisórios";
+    document.querySelector("#top-status").textContent = rota === "refacao" ? "Resultados de 09/12/2026" : "Histórico de 26/11/2026";
     document.querySelector("#rodape-escopo").textContent = complementar ? "UCI Online Retail II · Estudo complementar" : "10 peças · Estudo documental pareado";
     document.querySelectorAll("[data-rota]").forEach(a => {
       if (a.dataset.rota === rota) a.setAttribute("aria-current", "page");

@@ -1,3 +1,33 @@
+# Cadastrar.IA BI e Analytics
+
+## Resultados de 09/12/2026
+
+O painel reúne a avaliação documental das dez peças e dois estudos externos de previsão. A seção **Resultados atuais**, aberta por padrão, apresenta os dados conferidos; as outras seis seções preservam o histórico da entrega de 26/11.
+
+A completude global no cenário conservador é 8,33% em A e 89,08% em B, com limites hipotéticos de 10,00% e 91,67%. A consistência usa o catálogo original de 1.040 testes e deve ser interpretada junto com a cobertura. O catálogo adicional não foi somado a ele.
+
+O estudo principal mantém a variável de unidades e as 13 semanas originais, acrescentando sazonal de 52 semanas, WAPE e intervalos. A média de quatro semanas tem WAPE de 15,12%; as bandas de 80% e 95% cobrem ambas 10/13 observações. A cobertura nominal não é garantida. A seleção retrospectiva adicional usa oito origens avaliáveis antes das 26 semanas de calibração; o alpha reobtido permanece 1.
+
+O estudo complementar usa códigos distintos em 24 semanas como proxy externa da amplitude de manutenção de catálogo. Ele não mede cadastros ou revisões realizados no Cadastrar.IA. Seus erros não são diretamente comparáveis aos de unidades.
+
+## Examinar e reproduzir
+
+Abra `docs/index.html` em navegador com JavaScript. O HTML funciona offline e não faz requisições externas. O notebook `Painel_Publico.ipynb` utiliza o mesmo HTML.
+
+```powershell
+python -B codigo/uci/complementar_13.py
+python -B painel/gerar.py
+python -B testes/auditar.py
+```
+
+O complemento preditivo requer NumPy e pandas e usa a série original em `dados/uci`. As saídas estão em `dados/refacao/experimento_unidades_13`. Para o painel, os valores conferidos estão em `dados/refacao.json`; uma alteração autorizada dessas saídas exige sua reconciliação com esse arquivo. O manifesto pode ser atualizado pela opção `--atualizar-manifesto` após a auditoria de uma alteração aprovada.
+
+A reprodução documental integral depende do acervo privado autorizado. Fotografias, etiquetas, localizadores por peça, faturas, identificadores de clientes e a base bruta não fazem parte deste repositório. A atribuição da UCI e as condições do código permanecem em `DIREITOS_E_ATRIBUICAO.md`.
+
+## Descrição histórica da entrega de 26/11
+
+As informações abaixo registram o escopo da edição anterior. Para os cenários e complementos atuais, consulte a seção de resultados acima e `dados/refacao.json`.
+
 # Cadastrar.IA | BI e Analytics
 
 Versão preparada para revisão antes da divulgação. O projeto acadêmico compara a documentação disponível em duas etapas para dez peças de vestuário e apresenta, em um fluxo separado, uma previsão semanal com dados históricos externos.

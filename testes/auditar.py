@@ -22,6 +22,7 @@ ARQUIVOS = {
     "dados/uci/observado_previsto.png", "dados/uci/erros_metodos.png",
     "testes/auditar.py", "testes/navegador.cjs",
 }
+ARQUIVOS |= set(['codigo/uci/complementar_13.py', 'dados/refacao.json', 'dados/refacao/completude.png', 'dados/refacao/experimento_unidades_13/unidades_13_intervalos.csv', 'dados/refacao/experimento_unidades_13/unidades_13_metricas.csv', 'dados/refacao/experimento_unidades_13/unidades_13_previsoes.csv', 'dados/refacao/experimento_unidades_13/unidades_13_residuos_calibracao.csv', 'dados/refacao/experimento_unidades_13/unidades_13_resumo.json', 'dados/refacao/experimento_unidades_13/unidades_13_selecao_alpha.csv', 'dados/refacao/proxy_codigos_24.png', 'dados/refacao/unidades_13_media_4.png', 'dados/refacao/unidades_13_ridge.png', 'dados/refacao/unidades_13_sazonal_52.png', 'dados/refacao/unidades_13_ultima_observada.png'])
 SINAIS = {
     "caminho de máquina": r"(?<![\w])[A-Za-z]:[\\/]+[\w]|file:/[/]|/(?:Users|home|mnt)/[\w]",
     "chave privada": r"\x2d{5}BEGIN(?: [A-Z0-9]+)* PRIVATE KEY\x2d{5}",
@@ -80,6 +81,8 @@ def auditar(escrever_manifesto=False):
             auditar_png(conteudo, nome)
             continue
         texto = conteudo.decode("utf-8-sig")
+        # Imagens PNG são auditadas separadamente; bytes base64 não são texto privado.
+        texto = re.sub(r"data:image/png;base64,[A-Za-z0-9+/=]+", "PNG_VERIFICADO", texto)
         for rotulo, padrao in SINAIS.items():
             exigir(re.search(padrao, texto, re.IGNORECASE) is None, f"Sinal de {rotulo} em {nome}.")
         if nome.startswith(("dados/", "docs/", "painel/")):

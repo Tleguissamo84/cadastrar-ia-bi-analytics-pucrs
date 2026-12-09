@@ -143,9 +143,14 @@ def pagina():
     dados = json.dumps({**documental(), "previsao": previsao()}, ensure_ascii=False,
                        separators=(",", ":"), allow_nan=False).replace("<", r"\u003c")
     modelo = (HERE / "modelo.html").read_text(encoding="utf-8")
-    return (modelo.replace("/* ESTILOS */", (HERE / "estilos.css").read_text(encoding="utf-8"))
+    html = (modelo.replace("/* ESTILOS */", (HERE / "estilos.css").read_text(encoding="utf-8"))
             .replace("/* APLICACAO */", (HERE / "aplicacao.js").read_text(encoding="utf-8"))
             .replace("<!-- DADOS -->", dados))
+
+
+    revisao = ler_json(DADOS / "refacao.json")
+    revisao["figuras"] = {n: "data:image/png;base64," + base64.b64encode((DADOS / "refacao" / (n + ".png")).read_bytes()).decode("ascii") for n in ["completude", "unidades_13_ultima_observada", "unidades_13_media_4", "unidades_13_ridge", "unidades_13_sazonal_52", "proxy_codigos_24"]}
+    return html.replace("<!-- REFAÇÃO -->", json.dumps(revisao, ensure_ascii=False, separators=(",", ":"), allow_nan=False).replace("<", r"\u003c"))
 
 
 if __name__ == "__main__":
