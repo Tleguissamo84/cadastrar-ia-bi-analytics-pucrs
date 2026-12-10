@@ -1,4 +1,4 @@
-"""Audita a lista fechada, o conteúdo agregado e os hashes da versão para revisão."""
+"""Audita a lista fechada, o conteúdo agregado e os hashes da versão distribuída."""
 import argparse
 import csv
 import hashlib

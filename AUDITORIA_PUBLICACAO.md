@@ -1,55 +1,35 @@
-# Auditoria da edição de resultados de 09/12/2026
-
-## Conteúdo e procedência
-
-Esta edição mantém os agregados e os códigos da entrega de 26/11 como histórico e acrescenta os resultados conferidos de completude, consistência, rastreabilidade, sazonal de 52 semanas, WAPE e intervalos. Os dois alvos preditivos são apresentados separadamente.
-
-O painel usa as mesmas saídas numéricas utilizadas no relatório acadêmico. Nenhum cálculo foi alterado na preparação editorial. O catálogo original de 1.040 testes permanece distinto do catálogo adicional. As 39 entradas documentais e as limitações estatísticas não foram encerradas por suposição.
-
-## Controles locais
-
-A auditoria verifica a lista fechada de arquivos, os hashes, o HTML gerado, as projeções dos dados, os metadados PNG e o notebook sem saídas. Os binários de imagem codificados em base64 são separados da inspeção de texto para evitar falsos positivos; os arquivos PNG correspondentes são auditados individualmente. A navegação é conferida em desktop e móvel, incluindo as sete seções e a troca dos gráficos de previsão.
-
-Os arquivos distribuídos contêm somente agregados e artefatos de reprodução. O acervo documental individual e a base transacional bruta permanecem fora do repositório. O manifesto registra os bytes desta edição, sem incluir o próprio manifesto. O registro de verificação dos endereços públicos é mantido separadamente da auditoria local.
-
-## Registro histórico de 26/11
-
-O texto seguinte documenta os controles e o procedimento previstos na edição anterior; não substitui a conferência dos arquivos atuais.
-
-# Auditoria de preparação para publicação
+# Auditoria da edição editorial de 10/12/2026
 
 ## Escopo
 
-O manifesto identifica os arquivos incluídos e o SHA-256 de cada item, com exceção do próprio manifesto. A auditoria usa uma lista fechada e examina o texto, as chaves dos dados, o conteúdo incorporado ao HTML, as saídas do notebook e os metadados dos PNGs. Os caminhos históricos usados pelo processamento documental só são informados na sessão privada do custodiante.
+Esta edição altera somente textos de apresentação e documentação. Os resultados consolidados em 09/12/2026, os CSVs, os JSONs, as figuras e os registros históricos são preservados. As alterações não acrescentam funcionalidades ao Cadastrar.IA.
 
-| Material | Decisão |
-|---|---|
-| Código A/B e UCI, HTML, CSS, JavaScript e notebook | Incluídos em versão portátil. As rotinas de reprodução recebem entradas autorizadas fora do pacote. |
-| Indicadores, cobertura, rastreabilidade e estados | Incluídos por etapa e bloco, com denominadores e sem linhas por peça. |
-| Pendências e cores | Incluídos como contagens. A lista de revisão, as justificativas, os rótulos individuais e os códigos das peças ficam restritos. |
-| Previsão UCI | Incluídos os volumes semanais, as previsões agregadas, as métricas, os gráficos e a proveniência. A fonte tem atribuição e licença próprias. |
-| Fotos, etiquetas e outros anexos de evidência | Excluídos. O painel informa a indisponibilidade da galeria no recorte público. |
-| Matrizes A/B, máscara e dicionário privados, inventários e trilhas | Excluídos. Contêm granularidade de peça, localizadores, trechos ou detalhes de evidência. |
-| Base UCI bruta, chaves de clientes e faturas, trilhas por linha e arquivos exploratórios | Excluídos. A base pode ser obtida na fonte oficial para reprodução local. |
-| Relatório, apresentação, templates, arquivos administrativos, especificações e acervo interno | Excluídos. Fazem parte da entrega acadêmica ou do ambiente privado. |
-| Histórico de repositório, arquivos de ambiente, credenciais, chaves e saídas com metadados do notebook | Excluídos. O painel funciona com arquivos estáticos e o notebook é distribuído limpo. |
+O cenário conservador e seus limites hipotéticos permanecem distintos do protocolo estrito. O catálogo original de 1.040 testes permanece separado do catálogo adicional. As 39 entradas documentais não foram encerradas por suposição.
 
-## Verificações executadas em 26/11/2026
+## Registros documentais
 
-- **Reprodução A/B.** O código empacotado gerou quatro CSVs byte a byte idênticos aos originais em pasta temporária externa, incluindo os 442 recortes e 1.040 testes. As entradas documentais autorizadas foram usadas localmente e as quatro saídas detalhadas ficaram fora do pacote.
-- **Reprodução UCI.** A execução verificou o ZIP e o XLSX pelos hashes registrados e reproduziu de forma idêntica a série semanal, as previsões de validação e teste, as métricas e a série de sensibilidade. A comparação pública também conferiu as figuras, as 13 previsões semanais e as métricas com as saídas originais.
-- **Dashboard e notebook.** O Chromium verificou as seis seções, a navegação por teclado, os valores e denominadores selecionados, os três gráficos UCI e o layout móvel. O mesmo HTML funcionou isolado e em um subcaminho de servidor estático local, sem requisições externas. O notebook foi executado em IPython e sua saída testada em iframe. O teste em hospedagem real fica para depois da autorização.
-- **Integridade e confidencialidade.** A auditoria aprovou a lista fechada, a reconstrução do HTML, o notebook sem saídas e os metadados das três figuras. A última varredura não encontrou sinais de credenciais ou caminhos absolutos de máquina nos arquivos selecionados. A projeção retém somente campos agregados permitidos. Os hashes de 20 arquivos de origem conferiram antes e depois.
+Os 19 registros marcados como dependência do estudante incluem uma confirmação humana já fornecida, relativa à passadoria de uma peça. As outras 18 questões são possibilidades de aprofundamento documental e não condições administrativas para submeter o cenário conservador aprovado. As marcações originais foram preservadas.
 
-A busca automatizada cobre sinais conhecidos de credenciais, endereços, localizadores de máquina e campos privados. A lista fechada e a projeção dos dados complementam a busca. A seleção foi preparada para revisão e ainda depende da decisão do titular sobre divulgação, direitos do código e divulgação dos agregados documentais, incluindo a caracterização por cores.
+Os registros compreendem 19 limitações aceitas, nove casos de aplicabilidade do forro, oito conferências específicas em B, dois casos de marca em A e uma condição metodológica futura. A publicação concluída não equivale à validação documental integral de todos os atributos.
 
-## Procedimento após autorização
+## Integridade e segurança
 
-1. Aprovar a lista de arquivos e decidir a visibilidade do repositório e as condições de uso do código da Trametria. Autorizar expressamente a divulgação do dashboard e dos agregados documentais.
-2. Criar um repositório independente no GitHub com o conteúdo desta pasta. Conferir a lista de arquivos a serem enviados contra o manifesto. Utilizar apenas as credenciais que o titular escolher para essa execução.
-3. Para a demonstração estática, usar a aba Pages do repositório, selecionar a publicação a partir do branch autorizado e a pasta /docs. O ponto de entrada é docs/index.html. Verificar com um perfil sem credenciais se o endereço público, as seis seções e os gráficos estão acessíveis.
-4. Se a entrega for apresentada via Colab, disponibilizar o notebook e o mesmo HTML público no ambiente autorizado e revisar a execução. Registrar as URLs reais do repositório e da visualização publicada no relatório acadêmico.
-5. Revisar os links e o acesso do avaliador e montar a entrega acadêmica na pasta própria após autorização.
+A auditoria automatizada utiliza a lista fechada de arquivos, confere os hashes do manifesto, o HTML gerado, as projeções dos agregados, os metadados PNG e o notebook sem saídas. Imagens incorporadas em base64 são separadas da inspeção textual e conferidas contra os PNGs distribuídos. A auditoria não modifica valores analíticos.
 
-[Configuração oficial do GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
+Fotografias, etiquetas, matrizes individuais, localizadores privados, transações brutas e credenciais permanecem fora do repositório público. Os arquivos CSV e JSON públicos contêm os mesmos bytes da edição anterior. A autorização de publicação não altera as restrições de uso do código.
 
+## Registro de publicação
+
+Em 26/11/2026 foram realizados os controles da edição original: reprodução documental, verificação do estudo externo, auditoria do notebook e testes locais de navegação. Os registros daquela etapa permanecem no histórico Git e nas fontes preservadas do pacote acadêmico.
+
+A publicação acadêmica foi expressamente autorizada pelo titular e concluída em 09/12/2026 no commit `5a308aa44d028bc31cf4710f6af85ab771846fe6`. O repositório e o GitHub Pages tiveram acesso público anônimo verificado. A exportação dos bytes do índice confirmou o manifesto sem regeneração artificial; as diferenças do checkout Windows foram identificadas como CRLF/LF.
+
+Autorização, publicação e montagem do pacote da edição anterior são atividades concluídas. Os procedimentos de criação do repositório, configuração do Pages, conferência dos links e montagem da entrega são registros históricos, não tarefas administrativas atribuídas ao estudante.
+
+## Reprodução técnica
+
+O comando `python -B testes/auditar.py` verifica a integridade do pacote distribuído. O comando `python -B painel/gerar.py` gera o HTML a partir dos agregados e das fontes editoriais. A opção de atualização do manifesto é reservada a mudanças expressamente autorizadas; não deve ser usada para ocultar divergências.
+
+O notebook público exibe o HTML em IPython e permanece sem saídas armazenadas. Os testes de navegador verificam navegação, valores e gráficos. Esses são procedimentos técnicos de reprodução, não solicitações de aprovação pendente.
+
+Os registros de validação da edição editorial e da verificação pública acompanham o pacote acadêmico. Eles identificam o commit publicado e os hashes antes e depois das alterações autorizadas.

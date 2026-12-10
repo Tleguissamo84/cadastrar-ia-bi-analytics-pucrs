@@ -2,10 +2,10 @@
   "algoritmo": "SHA-256",
   "arquivos": {
     ".gitignore": "bdcd4e4f64e89dff267dd6eaa72e5500c082ae5bab219c7db14bde2660bfd341",
-    "AUDITORIA_PUBLICACAO.md": "8b7e8c96b22b010da3d39e1c99c2e6a7b896ed247f434087cd5e38a44d4ae860",
-    "DIREITOS_E_ATRIBUICAO.md": "0088e5f649cf1a16ef86dda01a41df65d0a6fecaeae59546bb9d949eb89f9628",
+    "AUDITORIA_PUBLICACAO.md": "a083b97b0eef49b1b712991e40a3967d593978342ed1cf6c42da94f910a9103e",
+    "DIREITOS_E_ATRIBUICAO.md": "88e26a1beb088a7621922dfe2089260511ea4e4eae9ca0041a84ac29e4ff8bf8",
     "Painel_Publico.ipynb": "bed7b51967a93824b5568e13796457779c7175764b44c9ccefa0ad130460610f",
-    "README.md": "35ad50568dd9b5b7242ded02f1548dd9741c9087eb3e6ee4c8daadab1a4dfc58",
+    "README.md": "366aa084641a7f19cdac27c81cad3e74e520ad56249e9dc6d1dcaf4b27adf209",
     "codigo/documental/indicadores.py": "62e31962f624697951a008d55962f874fe66c10a5119ff15cdc8af0ed7114519",
     "codigo/documental/preparar_base.py": "04d46b31d9741febb30d69d07da2866cab66be269d67f5df0f904c5066b8688d",
     "codigo/uci/complementar_13.py": "effa08daad2dfd09ade6353483b07cf5754e596d5c0cca91ff632ce823a45424",
@@ -36,13 +36,13 @@
     "dados/uci/serie_semanal.csv": "5dd9137116f56b47eac7e0531d35e95b66fad9851bfc8bad219088877589f71f",
     "dados/uci/serie_semanal.png": "1a118781f415942b35adfc5a00250817ce9c114cf8c80518435bbb0f48d61a55",
     "docs/.nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "docs/index.html": "4d75ec4a40f2f18b4235510065152ad712fc15f703e0c5313e83eb8fbe0c18ff",
-    "painel/aplicacao.js": "5066db1a844dc14d5af57d99646f3a6ed19798258dad7447db461cd57d0a3db6",
+    "docs/index.html": "772941f7b30ebe8cdc2542f9cbb8dc5dbaf00f73e7ccb35fb5bae01f44da22c1",
+    "painel/aplicacao.js": "5d0e2aaea2dd9d5f90ad3c026f0cc60fc8efb285674118dc99d625aea68e9037",
     "painel/estilos.css": "05e6d25307ce1117336923c3b9ad91dbe1b844b61190bd3f69c6e9f6c89b5176",
     "painel/gerar.py": "ef6c6921e42fb729217b284eaef7db130b94224ffb89de0c216e703aabf61570",
-    "painel/modelo.html": "b7396fcb3f21654aa2f0bbe8a4dae4e71b3cba318d151e2710a30da1787976fa",
+    "painel/modelo.html": "1908dff8cc6bbf0f48e7ecf5213c334ae5b9d3373ee292d953d6a145d319ff6b",
     "requirements.txt": "f0b180e0a4a3ed8b9b94e3c8758eb9efaf63652743e18e3e00fe9088ae245c4e",
-    "testes/auditar.py": "12734bbd58bc95f75929b7e55b05d68da3c1e639b4ef4eed661cd0d54dc8799f",
+    "testes/auditar.py": "f6e36977b9afe88d628b11c970dff6a4b38069efbb17524c84a87cbd126dc927",
     "testes/navegador.cjs": "c97e68379226ec0078ece5848956735a61e5bd130b8358d0d2966cb6ae3334f3"
   }
 }

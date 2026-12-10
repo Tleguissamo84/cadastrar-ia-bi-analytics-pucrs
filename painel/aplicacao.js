@@ -110,12 +110,12 @@
         ${card("Peças analisadas", dados.amostra_produtos, "Amostra documental pareada")}
         ${card("Registros na Etapa A", totalEtapa("A"), `${dados.atributos} atributos por peça`)}
         ${card("Registros na Etapa B", totalEtapa("B"), `${dados.registros} registros na matriz A/B`)}
-        ${card("Ações humanas em aberto", n, `De ${Object.values(dados.pendencias).reduce((t, p) => t + totalPendencias(p), 0)} entradas na lista de revisão`)}
+        ${card("Registros documentais no histórico", n, `De ${Object.values(dados.pendencias).reduce((t, p) => t + totalPendencias(p), 0)} entradas na lista de revisão`)}
       </div><div class="grid">
       ${painel("Estados dos atributos", "Contagens por etapa, incluindo caracterização e controles fotográficos. Os estados descrevem registros e não medem a completude documental.", distribuicao())}
       ${painel("Ganho documental em B", "Variação da completude nas mesmas dez peças, em pontos percentuais. As barras usam escala de 0 a 100%.", `
         ${barrasComparacao("origem")}${barrasComparacao("composicao")}
-        <p class="callout"><strong>Completude global sem percentual.</strong> Identificação e conservação têm decisões em aberto nas duas etapas.</p>
+        <p class="callout"><strong>Protocolo estrito histórico sem percentual global.</strong> O cenário conservador adicional está na seção Resultados consolidados; os estados originais foram preservados.</p>
         <p class="note">A diferença descreve o que passou a ter suporte documental em B. O estudo retrospectivo não mede acurácia da IA, causalidade ou desempenho do software.</p>
         <a class="section-link" href="#indicadores">Ver denominadores e demais blocos&nbsp; →</a>`)}
       </div>`;
@@ -173,7 +173,7 @@
     const k = blocos.map(b => trow(label(b), ...etapas.map(e => celulaTestes(e, b)))).join("");
     const cabecalho = ["Bloco", ...etapas.map(provaEtapa)];
     const total = etapas.reduce((n, e) => n + dados.testes[e].instancias, 0);
-    return titulo("Indicadores documentais", "Percentuais da execução preliminar. Os rótulos distinguem recortes calculáveis, parciais, pendentes e sem base de cálculo.") +
+    return titulo("Indicadores documentais", "Percentuais da execução histórica de 26/11/2026. Os rótulos descrevem os estados preservados; os cenários adicionais estão na seção Resultados consolidados.") +
       `<div class="grid equal">
       ${painel("Completude por bloco", "Média das peças aplicáveis. Origem usa o país de fabricação. O denominador inclui a peça cuja etiqueta de composição está ilegível.", `
         ${tabela(cabecalho, c, "Completude por bloco em A e B")}
@@ -182,7 +182,7 @@
         ${tabela(cabecalho, r, "Rastreabilidade por bloco em A e B")}
         <p class="note">A base da taxa são os valores apresentados. Os registros com pendência podem se sobrepor aos valores sem cadeia verificável. A checagem de arquivos e metadados localiza a sustentação. A fidelidade da leitura exige conferência documental.</p>`)}
       </div>
-      ${painel("Cobertura e consistência dos testes", `O catálogo provisório tem ${quantidade(total)} instâncias. Foram avaliáveis ${dados.testes.A.avaliaveis} em A e ${dados.testes.B.avaliaveis} em B. Só ${dados.testes.A.comuns} instâncias foram avaliáveis nas duas etapas.`, `
+      ${painel("Cobertura e consistência dos testes", `O catálogo da execução histórica tem ${quantidade(total)} instâncias. Foram avaliáveis ${dados.testes.A.avaliaveis} em A e ${dados.testes.B.avaliaveis} em B. Só ${dados.testes.A.comuns} instâncias foram avaliáveis nas duas etapas.`, `
         ${tabela(cabecalho, k, "Cobertura e consistência por bloco em A e B")}
         <p class="note">A cobertura indica quanto do catálogo aplicável pôde ser avaliado. A aprovação usa somente esses testes avaliáveis. Os demais ficam identificados como sem execução, não avaliáveis ou com aplicabilidade pendente. Bases de testes distintas limitam a comparação entre etapas.</p>`)}`;
   }
@@ -297,7 +297,7 @@
     const m = r.unidades.metricas.map(x => trow(nomes[x.modelo], quantidade(x.MAE), quantidade(x.RMSE), pct(x.WAPE), quantidade(x.n))).join("");
     const it = r.unidades.intervalos.map(x => trow(nomes[x.modelo], pct(x.nivel * 100), `${x.cobertos}/${x.n_teste}`, pct(x.cobertura_empirica * 100), quantidade(x.largura_media))).join("");
     const p = r.proxy.metricas.map(x => trow(x.modelo, quantidade(x.MAE), quantidade(x.RMSE), pct(x.WAPE))).join("");
-    return titulo("Qualidade documental e previsão", "Cenários documentais, catálogo original e dois experimentos externos separados. Resultados de 09/12/2026.") +
+    return titulo("Qualidade documental e previsão", "Cenários documentais, catálogo original e dois experimentos externos separados. Consolidação dos resultados: 09/12/2026. Edição editorial: 10/12/2026.") +
       painel("Completude documental", "Cenário conservador adicional. O protocolo estrito e os estados da matriz permanecem preservados.",
         tabela(["Bloco", "A conservador", "B conservador", "Limite superior A / B"], c, "Completude conservadora A/B") +
         `<p class="note">Quatro blocos com peso 25%; cinco famílias iguais em conservação. Forro complementar. Pendência não ganha ponto no escore, sem virar valor bruto zero. Limites superiores são hipóteses, não confirmação nem intervalo de confiança.</p><img src="${r.figuras.completude}" alt="Completude conservadora e limites hipotéticos por bloco" style="width:100%;height:auto">`) +
@@ -305,7 +305,7 @@
         tabela(["Bloco / etapa", "P / E", "Aprovação", "E / T com máscara atual", "Aplicabilidade pendente"], k, "Catálogo original: aprovação e cobertura") +
         `<p class="callout">100% entre os testes avaliáveis não significa consistência global de 100%. Para conservação, a cobertura com máscara atual é um cenário: o denominador estrito permanece pendente. O catálogo adicional de 08/12 não foi somado a este catálogo.</p>`) +
       painel("Rastreabilidade", "Valores com cadeia verificável divididos por valores apresentados. Hash não comprova a interpretação semântica.", tabela(["Bloco", "A", "B"], tr, "Rastreabilidade reconciliada")) +
-      painel("As 39 entradas preservadas", "19 limitações documentais; nove forros; oito confirmações específicas em B; duas pendências em A; uma condição metodológica sem ocorrência.", `<p class="note">Nenhuma leitura ambígua foi convertida em confirmação. Declarações humanas e valores derivados permanecem diferenciados.</p>`) +
+      painel("As 39 entradas preservadas", "19 limitações documentais aceitas; nove registros de aplicabilidade do forro; oito registros específicos de conferência documental em B; dois registros de marcas em A; uma condição metodológica futura.", `<p class="note">Das 19 marcações originais de dependência do estudante, uma registra a confirmação humana já fornecida sobre uma peça. As 18 questões restantes são possibilidades de aprofundamento documental, não condições administrativas para a submissão do cenário conservador aprovado. Os estados originais permanecem preservados. Nenhuma leitura ambígua foi convertida em confirmação.</p>`) +
       painel("Experimento original: unidades e 13 semanas", "Mesmo alvo e mesmo teste de 05/09 a 28/11/2011, com última semana terminando em 04/12. As três previsões publicadas foram preservadas; o sazonal usa exatamente 364 dias antes.",
         tabela(["Método", "MAE: unidades", "RMSE: unidades", "WAPE", "Semanas"], m, "Teste original: quatro métodos") +
         `<p class="note">WAPE = 100 × soma dos erros absolutos / soma dos observados em módulo. Denominador: 1.952.821 unidades. A métrica seria indefinida se o denominador fosse zero.</p>` +
@@ -328,7 +328,7 @@
     if (rota === "refacao") document.querySelector("#modelo-refacao").addEventListener("change", e => { document.querySelector("#grafico-refacao").src = refacaoDados.figuras["unidades_13_" + e.target.value]; });
     const complementar = rota === "previsao";
     document.querySelector("#top-contexto").textContent = complementar ? "Previsão de varejo" : "Qualidade documental";
-    document.querySelector("#top-status").textContent = rota === "refacao" ? "Resultados de 09/12/2026" : "Histórico de 26/11/2026";
+    document.querySelector("#top-status").textContent = rota === "refacao" ? "Resultados consolidados — Fase 2" : "Histórico de 26/11/2026";
     document.querySelector("#rodape-escopo").textContent = complementar ? "UCI Online Retail II · Estudo complementar" : "10 peças · Estudo documental pareado";
     document.querySelectorAll("[data-rota]").forEach(a => {
       if (a.dataset.rota === rota) a.setAttribute("aria-current", "page");

@@ -1,6 +1,6 @@
 # Direitos e atribuição
 
-O pacote não concede licença aberta nem autorização de uso ou redistribuição do código autoral atribuído à Trametria. A definição dos direitos de uso e a autorização de divulgação devem ser decididas pelo titular antes de qualquer publicação. A atribuição ao projeto e à disciplina identifica a origem acadêmica da solução.
+O pacote não concede licença aberta nem autorização de uso ou redistribuição do código autoral atribuído à Trametria. A publicação acadêmica desta edição foi autorizada pelo titular, e a publicação inicial foi concluída em 09/12/2026. A revisão editorial de 10/12/2026 mantém os mesmos limites de autorização e não concede licença aberta nem amplia direitos de uso ou redistribuição do código. A atribuição ao projeto e à disciplina identifica a origem acadêmica da solução.
 
 ## Dados UCI
 
